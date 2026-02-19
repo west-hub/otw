@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driving Animation</title>
+
+<style>
+
+/* RESET */
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* SCENE */
+.scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* SKY IMAGE */
+.sky{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+/* PARALLAX LAYERS */
+.layer{
+    position:absolute;
+    bottom:120px;
+    display:flex;
+    width:200%;
+}
+
+.layer img{
+    width: 7%;
+    pointer-events:none;
+}
+
+/* Buildings (far layer) */
+.buildings{
+    z-index:1;
+     
+    animation: moveBg 25s linear infinite;
+}
+.buildings img{
+    height: 560px;   /* set the height you want */
+    width: 2500px;     /* keeps original proportions */
+    margin-left: 0px;
+}
+
+/* Trees (near layer) */
+.trees{
+    z-index:2;
+    bottom:100px;
+    margin-left: 250px;
+    gap:150px;
+    animation: moveBg 12s linear infinite;
+}
+
+@keyframes moveBg{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+}
+
+/* ROAD */
+/* ROAD */
+.road{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:120px;
+    background:#2f2f2f;
+    z-index:3;
+    overflow:hidden;
+}
+
+/* WHITE DASHED LINES */
+.road-lines{
+    position:absolute;
+    top:55px; /* vertical position of lines */
+    width:200%;
+    height:10px;
+
+    background:repeating-linear-gradient(
+        to right,
+        white 0px,
+        white 60px,
+        transparent 60px,
+        transparent 120px
+    );
+
+    animation: moveRoad 1s linear infinite;
+}
+
+/* movement illusion */
+@keyframes moveRoad{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-120px); }
+}
+
+/* CAR WRAPPER */
+.car-wrapper{
+    position:absolute;
+    bottom:70px;
+    left:-350px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    z-index:5;
+}
+
+/* CAR IMAGE */
+.car{
+    width:260px;
+}
+
+/* TRAILER TEXT */
+.trailer{
+    background:rgb(193, 193, 193);
+    padding:22px 22px;
+    border-radius:10px;
+    border: solid 3px#111;
+    font-weight:bold;
+    font-size:22px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    white-space:nowrap;
+    box-shadow:0 6px 15px rgba(0,0,0,.25);
+    position:relative;
+    animation: bounce 1s ease-in-out infinite alternate;
+}
+/* TRAILER WHEELS CONTAINER */
+.trailer-wheels{
+    position:absolute;
+    bottom:-22px; /* places wheels under trailer */
+    left:30px;
+    display:flex;
+    gap:300px;
+}
+
+/* WHEEL */
+.wheel{
+    width:26px;
+    height:26px;
+    background:#111;
+    border-radius:50%;
+    border:4px solid #444;
+    animation: wheelSpin .5s linear infinite;
+}
+
+/* spinning animation */
+@keyframes wheelSpin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+/* trailer connector */
+.trailer::after{
+    content:"";
+    position:absolute;
+    right:-44px;
+    top:50%;
+    transform:translateY(-50%);
+    width:43.5px;
+    height:4px;
+    background:black;
+}
+
+/* small floating motion */
+@keyframes bounce{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(-6px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- SKY IMAGE -->
+    <img src="assets/sky.png" class="sky">
+
+    <!-- BUILDINGS -->
+    <div class="layer buildings">
+        <img src="building.png">
+        
+    </div>
+
+    <!-- TREES -->
+    <div class="layer trees">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+        <img src="tree.png">
+    </div>
+
+    <!-- ROAD -->
+     <div class="road">
+        <div class="road-lines"></div>
+
+    </div>
+
+    <!-- CAR + TRAILER -->
+    <div class="car-wrapper" id="carWrapper">
+
+        <div class="trailer">
+           ON THE WAY NA AKO MGA KABAYAN!!!
+            <div class="trailer-wheels">
+        <div class="wheel"></div>
+        <div class="wheel"></div>
+    </div>
+        </div>
+
+        <img src="car.png" class="car">
+
+    </div>
+
+</div>
+
+<script>
+
+/* CAR MOVEMENT */
+const car = document.getElementById("carWrapper");
+
+let position = -350;
+const speed = 2.2;
+
+function animateCar(){
+    position += speed;
+
+    // if car fully exits right side
+    if(position > window.innerWidth + 400){
+        position = -350; // reset to left side
+    }
+
+    car.style.left = position + "px";
+
+    requestAnimationFrame(animateCar);
+}
+
+animateCar();
+
+</script>
+
+
+
+</body>
+</html>
